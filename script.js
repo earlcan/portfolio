@@ -44,11 +44,12 @@
         .then(r => r.ok ? r.json() : [])
         .then(posts => {
             document.dispatchEvent(new CustomEvent('medium:loaded', { detail: posts }));
-            if (!list) return;
+            // index.html already holds the list, written by scripts/fetch_medium.py
+            if (!list || list.querySelector('.entry')) return;
             if (!posts.length) throw new Error('empty');
             posts.slice(0, 5).forEach(p => list.appendChild(entry(p)));
         })
         .catch(() => {
-            if (list) list.innerHTML = '<li class="entries-empty">Posts are on Medium for now.</li>';
+            if (list && !list.querySelector('.entry')) list.innerHTML = '<li class="entries-empty">Posts are on Medium for now.</li>';
         });
 })();
